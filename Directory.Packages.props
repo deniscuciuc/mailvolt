@@ -29,7 +29,7 @@
     <PackageVersion Include="SendGrid.Extensions.DependencyInjection" Version="1.0.1" />
     <!-- Templates -->
     <!-- Fluid 3.0.1 uses the .NET 11 async libraries, which require at least .NET 10. -->
-    <PackageVersion Include="Fluid.Core" Version="3.0.0" />
+    <PackageVersion Include="Fluid.Core" Version="3.0.1" />
     <PackageVersion Update="Fluid.Core" Version="3.0.1" Condition="'$(TargetFramework)' == 'net10.0'" />
     <PackageVersion Include="Handlebars.Net" Version="2.5.0" />
     <!-- DI & Extensions -->
