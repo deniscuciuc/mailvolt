@@ -19,6 +19,9 @@ public sealed class LiquidTemplateRenderer : ITemplateRenderer
     private const int MaxCachedTemplates = 512;
 
     private static readonly FluidParser Parser = new();
+    private static readonly TemplateOptions Options = new TemplateOptionsBuilder()
+        .WithCultureInfo(CultureInfo.InvariantCulture)
+        .Build();
 
     private static readonly ConcurrentDictionary<string, IFluidTemplate> Cache = new(StringComparer.Ordinal);
 
@@ -33,12 +36,10 @@ public sealed class LiquidTemplateRenderer : ITemplateRenderer
 
         var parsed = GetOrParse(template);
 
-        var context = new TemplateContext(
-            model ?? new object(),
-            new TemplateOptions
-            {
-                CultureInfo = CultureInfo.InvariantCulture,
-            });
+        var context = new TemplateContext(model ?? new object(), Options)
+        {
+            CancellationToken = cancellationToken,
+        };
 
         return parsed.RenderAsync(context).AsTask();
     }

@@ -50,6 +50,7 @@ public sealed class SmtpIntegrationTests(MailpitFixture mailpit) : IAsyncLifetim
             .SendAsync();
 
         result.IsSuccess.Should().BeTrue(result.Error);
+        result.MessageId.Should().NotBeNullOrWhiteSpace();
 
         var messages = await mailpit.GetMessagesAsync();
         messages.Should().ContainSingle();
