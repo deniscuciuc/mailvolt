@@ -23,7 +23,7 @@
     <!-- Postmark resolves an older JSON parser affected by GHSA-jhxf-6qff-p2jg and GHSA-mr7c-36pq-2g89. -->
     <PackageVersion Include="System.Text.Json" Version="10.0.16" />
     <!-- Resend -->
-    <PackageVersion Include="Resend" Version="0.27.0" />
+    <PackageVersion Include="Resend" Version="0.34.0" />
     <!-- SendGrid -->
     <PackageVersion Include="SendGrid" Version="9.29.3" />
     <PackageVersion Include="SendGrid.Extensions.DependencyInjection" Version="1.0.1" />
