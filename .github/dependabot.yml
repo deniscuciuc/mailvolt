@@ -8,6 +8,9 @@ updates:
     open-pull-requests-limit: 10
     # Keep the current SDK and all three consumer frameworks on the same servicing line.
     ignore:
+      # The .NET 8 and 9 targets need AWS Core 4.0. Review new minor lines together.
+      - dependency-name: "AWSSDK.SimpleEmailV2"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
       - dependency-name: "Microsoft.Extensions.*"
         update-types: ["version-update:semver-major"]
       - dependency-name: "System.Text.Json"

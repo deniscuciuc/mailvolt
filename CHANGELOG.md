@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Keep AWS SES on 4.0 for .NET 8 and 9. Use 4.1 on .NET 10.
+
 - Updated MailKit and MimeKit to 5.0. SMTP still returns the server response text as
   `EmailResult.MessageId`. Applications that also reference MailKit directly should
   check the [MailKit 5 migration guide](https://github.com/jstedfast/MailKit/blob/5.0.0/PortingGuide.md).
