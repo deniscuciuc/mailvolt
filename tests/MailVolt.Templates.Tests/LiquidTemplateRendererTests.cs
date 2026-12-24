@@ -50,7 +50,7 @@ public sealed class LiquidTemplateRendererTests
     }
 
     [Fact]
-    public void RenderAsync_WithInvalidTemplateSyntax_ThrowsInvalidOperationException()
+    public async Task RenderAsync_WithInvalidTemplateSyntax_ThrowsInvalidOperationException()
     {
         // Arrange
         const string template = "{% invalid %}";
@@ -60,8 +60,19 @@ public sealed class LiquidTemplateRendererTests
         var act = () => _sut.RenderAsync(template, model);
 
         // Assert
-        act.Should().ThrowAsync<InvalidOperationException>()
+        await act.Should().ThrowAsync<InvalidOperationException>()
             .WithMessage("*Failed to parse Liquid template*");
+    }
+
+    [Fact]
+    public async Task RenderAsync_ReusesTemplateWithoutSharingModelState()
+    {
+        const string template = "{{ name }} {{ price }}";
+        var first = await _sut.RenderAsync(template, new { name = "Alice", price = 12.5m });
+        var second = await _sut.RenderAsync(template, new { name = "Bob", price = 7.5m });
+
+        first.Should().Be("Alice 12.5");
+        second.Should().Be("Bob 7.5");
     }
 
     [Fact]

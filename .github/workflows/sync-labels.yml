@@ -43,11 +43,12 @@ jobs:
                   current[m.group(1)] = m.group(2).strip().strip('"\'')
           json.dump(entries, sys.stdout)
           PY
+          existing=$(gh label list --limit 200 --json name --jq '.[].name')
           jq -c '.[]' labels.json | while read -r label; do
             name=$(jq -r '.name' <<<"$label")
             color=$(jq -r '.color // "ededed"' <<<"$label")
             description=$(jq -r '.description // ""' <<<"$label")
-            if gh label list --limit 200 --json name --jq '.[].name' | grep -Fxq "$name"; then
+            if grep -Fxq -- "$name" <<<"$existing"; then
               gh label edit "$name" --color "$color" --description "$description"
             else
               gh label create "$name" --color "$color" --description "$description"

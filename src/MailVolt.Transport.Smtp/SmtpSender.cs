@@ -1,3 +1,4 @@
+using MailKit;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using MailVolt.Core.Interfaces;
@@ -39,7 +40,7 @@ public sealed class SmtpSender(IOptions<SmtpSenderOptions> options) : ISender
             var response = await client.SendAsync(message, cancellationToken).ConfigureAwait(false);
             await client.DisconnectAsync(true, cancellationToken).ConfigureAwait(false);
 
-            return EmailResult.Success(response);
+            return EmailResult.Success(response.ResponseText);
         }
         // Cancellation propagates rather than becoming a send failure: every MailVolt
         // transport behaves the same way, so swapping providers does not change how a

@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Updated MailKit and MimeKit to 5.0. SMTP still returns the server response text as
+  `EmailResult.MessageId`. Applications that also reference MailKit directly should
+  check the [MailKit 5 migration guide](https://github.com/jstedfast/MailKit/blob/5.0.0/PortingGuide.md).
+- Updated Liquid rendering to Fluid 3.0. Rendering now passes the cancellation token to
+  the template engine and reuses immutable, invariant-culture options.
+
+### Security
+
+- Updated Resend and MimeKit to use patched WebUtilities and PKCS packages. The Postmark
+  transport now requires System.Text.Json 10.0.16 or later.
+
 ## [0.1.1] - 2026-09-10
 
 ### Changed
